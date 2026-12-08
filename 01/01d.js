@@ -1,20 +1,15 @@
-let command = process.argv[2];
-let input = process.argv.slice(3);
-console.log("command:", command);
-console.log("input:", input);
-
-function sum(a, b) {
-    console.log("sum is:", Number(a) + Number(b));
+function domath(operator, numbers) {
+    let result = NaN;
+    let num1 = Number(numbers[0]);
+    let num2 = Number(numbers[1]);
+    switch (operator) {
+        case "sum":
+            result = num1 + num2;
+            break;
+        case "minus":
+            result = num1 - num2;
+            break;
+    }
+    return result;
 }
-
-function minus(a, b) {
-    console.log("result is:", Number(a) - Number(b));
-}
-
-if (command === 'sum') {
-    sum(input[0], input[1]);
-} else if (command === 'minus') {
-    minus(input[0], input[1]);
-} else {
-    console.log('command not found.');
-}
+console.log("result is:", domath(process.argv[2], process.argv.slice(3)));
